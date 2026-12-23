@@ -91,7 +91,7 @@ def models():
 
 
 if __name__ == "__main__":
-    # HTTPS only, with the certificate of the ml service (signed by the group CA)
+    # HTTPS only, with the certificate of the ml service (signed by the project CA)
     app.run(
         host="0.0.0.0",
         port=int(os.environ["ML_PORT"]),

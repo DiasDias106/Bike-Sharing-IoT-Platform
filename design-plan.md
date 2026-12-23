@@ -1,6 +1,6 @@
 # Bike-Sharing Platform: Design Plan (v3)
 
-Based on the project spec, the group's architecture document and execution plan, and the dataset description.
+Based on the project specification, the architecture document and execution plan, and the dataset description.
 
 ## 1. Services (Docker Compose, one private network)
 
@@ -13,7 +13,7 @@ Based on the project spec, the group's architecture document and execution plan,
 | `ml` | Python 3.12, Flask, scikit-learn, pandas, joblib | `POST /train`, `POST /assign`, `GET /clusters` | none |
 | `nodered` | Node-RED + dashboard, MySQL and worldmap nodes | Operator dashboard, HTTPS, editor login | 1880 (HTTPS) |
 
-One CA (OpenSSL) signs the broker, Node-RED, MySQL and ML certificates. Passwords live in `.env`. Group 15: topic prefix `idc/fc15`. Broker: TLS on port 8883 (decided).
+One CA (OpenSSL) signs the broker, Node-RED, MySQL and ML certificates. Passwords live in `.env`. Topic prefix: `idc/fc15`. Broker: TLS on port 8883 (decided).
 
 ## 2. Topics
 
@@ -39,7 +39,7 @@ The second internal topic gives the live map its per-station occupancy without p
 
 Stage 1 and stage 2 go through the same T2 and T3, so both get the same cleaning rules.
 
-## 4. Database (MySQL): the group's four tables, with four changes
+## 4. Database (MySQL): the four planned tables, with four changes
 
 | Table | Primary key | Change against the execution plan |
 |---|---|---|

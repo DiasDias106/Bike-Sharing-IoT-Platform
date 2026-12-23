@@ -126,7 +126,7 @@ def make_client(args: argparse.Namespace, conn: Connection) -> mqtt.Client:
     # clean_session=False: the broker keeps our session (and QoS 1 messages) across reconnects
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="client1", clean_session=False)
     client.username_pw_set(os.environ["MQTT_CLIENT1_USER"], os.environ["MQTT_CLIENT1_PASSWORD"])
-    # Verifies the broker certificate and hostname with the group CA, TLS 1.2+. tls_set_context
+    # Verifies the broker certificate and hostname with the project CA, TLS 1.2+. tls_set_context
     # instead of tls_set: paho 2.1 tls_set uses ssl.PROTOCOL_TLSv1_2, removed in Python 3.15.
     client.tls_set_context(ssl.create_default_context(cafile=str(args.ca)))
     client.reconnect_delay_set(min_delay=1, max_delay=30)

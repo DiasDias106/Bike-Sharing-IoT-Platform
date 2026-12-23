@@ -132,7 +132,7 @@ def run_security() -> int:
     r = plain_tcp_probe()
     check(f"MQTT without TLS on port {PORT} is not accepted", "BAD" not in r, r)
     r = try_connect(u, p, ca=ssl.get_default_verify_paths().cafile or None)
-    check("client without the group CA does not trust the broker", r != "ok", r)
+    check("client without the project CA does not trust the broker", r != "ok", r)
 
     check("ACL: client1 -> status/+ reaches the processor",
           acl_check("CLIENT1", f"{PREFIX}/status/TEST", "PROCESSOR", f"{PREFIX}/status/+"))

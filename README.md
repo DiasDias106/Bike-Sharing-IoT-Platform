@@ -1,6 +1,6 @@
-# IoT 2026/27 project, group 15
+# Bike-Sharing IoT Platform
 
-Francisco Dias (fc68462), Luís Lima (fc62214), Tiago Freitas (fc67976).
+An IoT platform for monitoring and analysing a bike-sharing network. Stations publish their data over MQTT with TLS; a processor validates it and stores it in MySQL with no losses or duplicates; an ML service groups the stations into profiles with K-Means and flags anomalous ones; and a Node-RED dashboard shows the results to operators.
 
 This file explains how to install, run and test the platform. How it works (dashboard pages, MQTT topics,
 database, data quality): [HOW-IT-WORKS.md](HOW-IT-WORKS.md). Design decisions and their evidence:
@@ -41,7 +41,7 @@ loads stage 1, which takes about 2 minutes. Then it prints the addresses.
 - Dashboard: https://localhost:1880/ui
 - Node-RED editor: https://localhost:1880 (user `admin`, password from step 1)
 
-The browser warns about the certificate, because the group's own CA signs it. Accept the warning, or import
+The browser warns about the certificate, because the project's own CA signs it. Accept the warning, or import
 `certs/ca.crt` into the browser.
 
 ## 4. Replay stage 2 (Client 1)
@@ -110,7 +110,7 @@ Expected: `22 passed`.
 ### Broker security (services running)
 
 10 checks: wrong password, anonymous client and plain MQTT without TLS are refused, a client without the
-group CA does not trust the broker, and every user can only use its own topics (ACL).
+project CA does not trust the broker, and every user can only use its own topics (ACL).
 
 ```bash
 python scripts/infra_tests.py security
@@ -196,4 +196,4 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-Or `latexmk -pdf main.tex`. Packages and editor setup: [latex/AGENTS.md](latex/AGENTS.md).
+Or `latexmk -pdf main.tex`.

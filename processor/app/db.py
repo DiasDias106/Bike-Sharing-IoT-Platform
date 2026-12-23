@@ -16,7 +16,7 @@ log = logging.getLogger(__name__)
 
 
 def connect(cfg: Config, retries: int = 30, delay_s: float = 2.0):
-    """Opens a TLS connection (verifies the server certificate with the group CA)."""
+    """Opens a TLS connection (verifies the server certificate with the project CA)."""
     last_error: Exception | None = None
     for attempt in range(1, retries + 1):   # MySQL may still be starting: try again
         try:

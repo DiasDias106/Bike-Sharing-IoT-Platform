@@ -1,4 +1,4 @@
-# Bike-sharing platform (IdC 2026/27, group 15). See design-plan.md.
+# Bike-sharing IoT platform. See design-plan.md.
 # Before starting: bash scripts/setup.sh (creates .env and the certificates)
 # Every value below comes from .env; only the paths inside the containers are fixed here.
 name: bikesharing
@@ -159,7 +159,7 @@ services:
     environment:
       TZ: ${DATA_TZ}
       NODERED_PORT: ${NODERED_PORT}
-      # Node.js trusts the group CA: verified TLS to MySQL and MQTT
+      # Node.js trusts the project CA: verified TLS to MySQL and MQTT
       NODE_EXTRA_CA_CERTS: /certs/ca.crt
       NODERED_ADMIN_USER: ${NODERED_ADMIN_USER}
       NODERED_ADMIN_PASSWORD_HASH: ${NODERED_ADMIN_PASSWORD_HASH:?set it in .env (run scripts/setup.sh)}

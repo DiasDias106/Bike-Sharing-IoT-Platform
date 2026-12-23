@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Diagramas - Grupo 15</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Project diagrams</title>
 <style>
 body{font-family:Segoe UI,Arial,sans-serif;margin:0;color:#191919;background:#f6f6f6}
 nav{position:sticky;top:0;background:#191919;padding:10px 24px;z-index:9}
@@ -11,10 +11,10 @@ img{max-width:100%;display:block;margin:auto}
 pre.mermaid{text-align:center;background:#fff}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script></head>
-<body><nav><a href="#visão-geral">Visão geral</a><a href="#mosquitto-mqtt">Mosquitto (MQTT)</a><a href="#base-de-dados-mysql">Base de dados (MySQL)</a><a href="#processor">Processor</a><a href="#ml">ML</a><a href="#node-red-dashboard">Node-RED (dashboard)</a></nav><main>
-<h1>Diagramas e gráficos do projeto (grupo 15)</h1>
-<p>Os diagramas desenham-se ao abrir esta página (precisa de internet). Os gráficos e a arquitetura são PNG nesta pasta e abrem sem internet.</p>
-<h2 id="visão-geral">Visão geral</h2><section><h3>01 · Arquitetura (figura 1 do relatório)</h3><img src="01-arquitetura.png"></section><section><h3>02 · Fluxo de dados no tempo (design-plan.md)</h3><pre class="mermaid">flowchart LR
+<body><nav><a href="#overview">Overview</a><a href="#mosquitto-mqtt">Mosquitto (MQTT)</a><a href="#database-mysql">Database (MySQL)</a><a href="#processor">Processor</a><a href="#ml">ML</a><a href="#node-red-dashboard">Node-RED (dashboard)</a></nav><main>
+<h1>Project diagrams and charts</h1>
+<p>The diagrams are drawn when this page opens (an Internet connection is needed). The charts and the architecture are PNG files in this folder and open without Internet.</p>
+<h2 id="overview">Overview</h2><section><h3>01 · Architecture (figure 1 of the report)</h3><img src="01-architecture.png"></section><section><h3>02 · Data flow over time (design-plan.md)</h3><pre class="mermaid">flowchart LR
     subgraph S1[&quot;1 · Sources&quot;]
         direction TB
         OFF[(&quot;stations.json&lt;br/&gt;stage1_offline.jsonl&quot;)]
@@ -66,7 +66,7 @@ pre.mermaid{text-align:center;background:#fff}
     LIVE -- &quot;MQTT/TLS&quot; --&gt; NR
     DB -- &quot;SQL/TLS, history and clusters&quot; --&gt; NR
     NR -- &quot;HTTPS&quot; --&gt; OP
-</pre></section><h2 id="mosquitto-mqtt">Mosquitto (MQTT)</h2><section><h3>03 · Como funciona: arranque, TLS, autenticação, ACL</h3><pre class="mermaid">flowchart LR
+</pre></section><h2 id="mosquitto-mqtt">Mosquitto (MQTT)</h2><section><h3>03 · How it works: start-up, TLS, authentication, ACL</h3><pre class="mermaid">flowchart LR
     subgraph boot[&quot;1. Container start (entrypoint.sh)&quot;]
         direction TB
         ENV[&quot;.env values&lt;br/&gt;(passed by docker-compose.yml)&quot;] --&gt; RENDER[&quot;render(): fill the ${...} names&lt;br/&gt;in mosquitto.conf and acl&quot;]
@@ -77,7 +77,7 @@ pre.mermaid{text-align:center;background:#fff}
 
     subgraph broker[&quot;2. Every connection and message&quot;]
         direction TB
-        TLS[&quot;TLS 1.2 on MQTT_PORT&lt;br/&gt;certificate signed by the group CA&quot;] --&gt; AUTH{&quot;user and password?&lt;br/&gt;(no anonymous access)&quot;}
+        TLS[&quot;TLS 1.2 on MQTT_PORT&lt;br/&gt;certificate signed by the project CA&quot;] --&gt; AUTH{&quot;user and password?&lt;br/&gt;(no anonymous access)&quot;}
         AUTH -- &quot;wrong&quot; --&gt; REFUSED[&quot;connection refused&quot;]
         AUTH -- &quot;ok&quot; --&gt; ACL{&quot;ACL: may this user&lt;br/&gt;publish / read this topic?&quot;}
         ACL -- &quot;no&quot; --&gt; DROPPED[&quot;message not delivered&quot;]
@@ -90,7 +90,7 @@ pre.mermaid{text-align:center;background:#fff}
     DELIVER -- &quot;status/+, trips/*&quot; --&gt; PROC
     DELIVER -- &quot;internal/#&quot; --&gt; NR[&quot;Node-RED&quot;]
     DELIVER &lt;--&gt; VOL[(&quot;mosquitto_data volume&lt;br/&gt;sessions and queues, saved every 60 s&quot;)]
-</pre></section><section><h3>04 · Tópicos: quem publica, quem subscreve, QoS e retain</h3><pre class="mermaid">flowchart LR
+</pre></section><section><h3>04 · Topics: who publishes, who subscribes, QoS and retain</h3><pre class="mermaid">flowchart LR
     C1[&quot;Client 1&lt;br/&gt;(stage 2 replay)&quot;]
     PROC[&quot;Processor&quot;]
     NR[&quot;Node-RED&lt;br/&gt;(dashboard)&quot;]
@@ -114,7 +114,7 @@ pre.mermaid{text-align:center;background:#fff}
     PROC -- &quot;QoS 0, every 2 s&quot; --&gt; T5
     T4 -- &quot;QoS 1&quot; --&gt; NR
     T5 -- &quot;QoS 1 (delivered at 0)&quot; --&gt; NR
-</pre></section><section><h3>05 · Teste de restart do broker: publicadas, confirmadas e guardadas (19 856 de 19 856)</h3><img src="05-mosquitto-teste-restart-acumulado.png"></section><section><h3>06 · Teste de restart: mensagens por segundo (pico quando o broker volta)</h3><img src="06-mosquitto-teste-restart-por-segundo.png"></section><h2 id="base-de-dados-mysql">Base de dados (MySQL)</h2><section><h3>07 · Como funciona: init, utilizadores e permissões</h3><pre class="mermaid">flowchart LR
+</pre></section><section><h3>05 · Broker restart test: published, acknowledged and stored (19 856 of 19 856)</h3><img src="05-mosquitto-restart-test-cumulative.png"></section><section><h3>06 · Restart test: messages per second (peak when the broker comes back)</h3><img src="06-mosquitto-restart-test-per-second.png"></section><h2 id="database-mysql">Database (MySQL)</h2><section><h3>07 · How it works: init, users and permissions</h3><pre class="mermaid">flowchart LR
     subgraph init[&quot;First start only (empty db_data volume)&quot;]
         direction TB
         SCHEMA[&quot;init/01_schema.sql&lt;br/&gt;tables and the v_data_quality view&quot;] --&gt; USERS[&quot;init/02_users.sh&lt;br/&gt;one user per service, REQUIRE SSL&quot;]
@@ -134,7 +134,7 @@ pre.mermaid{text-align:center;background:#fff}
     NR[&quot;Node-RED&quot;] -- &quot;SELECT only&quot; --&gt; DATA
     NR -- &quot;SELECT only&quot; --&gt; PROFILES
     NR -- &quot;SELECT only&quot; --&gt; VIEW
-</pre></section><section><h3>08 · DER: todas as tabelas e colunas (tracejado = sem FK)</h3><pre class="mermaid">erDiagram
+</pre></section><section><h3>08 · ER diagram: all tables and columns (dashed = no FK)</h3><pre class="mermaid">erDiagram
     stations ||--o{ station_status : &quot;FK: reports its state&quot;
     stations ||--o{ station_clusters : &quot;FK: one profile per assignment&quot;
     trips ||--o| trip_profiles : &quot;FK: profile (ON DELETE CASCADE)&quot;
@@ -252,7 +252,7 @@ pre.mermaid{text-align:center;background:#fff}
     station_status ||..o{ v_data_quality : &quot;VIEW: flags not OK&quot;
     trips ||..o{ v_data_quality : &quot;VIEW: flags not OK, by start station&quot;
     rejected_messages ||..o{ v_data_quality : &quot;VIEW: by reason&quot;
-</pre></section><h2 id="processor">Processor</h2><section><h3>09 · Caminho de uma mensagem (T1 a T4, filas)</h3><pre class="mermaid">flowchart TB
+</pre></section><h2 id="processor">Processor</h2><section><h3>09 · Path of a message (T1 to T4, queues)</h3><pre class="mermaid">flowchart TB
     subgraph load[&quot;(1) Data loading&quot;]
         FILE[&quot;stage1_offline.jsonl&lt;br/&gt;bootstrap.py, once&quot;]
         MQTT[&quot;MQTT status/+, trips/*&lt;br/&gt;listener.py (T1), QoS 1, persistent session&quot;]
@@ -280,7 +280,7 @@ pre.mermaid{text-align:center;background:#fff}
 
     STATUS --&gt; BROKER{{&quot;Broker, then Node-RED&quot;}}
     SUMMARY --&gt; BROKER
-</pre></section><section><h3>10 · Arranque e paragem</h3><pre class="mermaid">sequenceDiagram
+</pre></section><section><h3>10 · Start-up and shutdown</h3><pre class="mermaid">sequenceDiagram
     participant Main as main.py
     participant DB as MySQL
     participant Threads as Writer + Workers
@@ -302,7 +302,7 @@ pre.mermaid{text-align:center;background:#fff}
     end
     Note over Main: logs Processor ready (scripts/run.sh waits for it)
     Note over Main,Threads: SIGTERM: disconnect MQTT, empty the queues (max 15 s), stop the threads
-</pre></section><section><h3>11 · Threads e filas (PLAN.md)</h3><pre class="mermaid">flowchart LR
+</pre></section><section><h3>11 · Threads and queues (PLAN.md)</h3><pre class="mermaid">flowchart LR
     B[&quot;Main / Bootstrap&lt;br/&gt;stage 1, once&quot;] --&gt; RQ[[&quot;raw queue&quot;]]
     T1[&quot;T1 Listener&lt;br/&gt;MQTT/TLS&quot;] --&gt; RQ
     RQ --&gt; W1[&quot;T2 Worker 1&quot;]
@@ -315,7 +315,7 @@ pre.mermaid{text-align:center;background:#fff}
     T3 -- &quot;internal/status/&amp;lt;id&amp;gt;&quot; --&gt; BRK{{&quot;Mosquitto&quot;}}
     T4 -- &quot;live_summary&quot; --&gt; BRK
     T4 -- &quot;POST /train, /assign&quot; --&gt; ML[&quot;ml&quot;]
-</pre></section><section><h3>12 · Flags de qualidade por fonte (stage 1 vs MQTT)</h3><img src="12-processor-flags-qualidade.png"></section><section><h3>13 · Custo e energia das viagens (0 diferenças com calc.py)</h3><img src="13-processor-custo-energia.png"></section><h2 id="ml">ML</h2><section><h3>14 · Como funciona: /train e /assign</h3><pre class="mermaid">flowchart TB
+</pre></section><section><h3>12 · Quality flags by source (stage 1 vs MQTT)</h3><img src="12-processor-quality-flags.png"></section><section><h3>13 · Trip cost and energy (0 differences from calc.py)</h3><img src="13-processor-cost-energy.png"></section><h2 id="ml">ML</h2><section><h3>14 · How it works: /train and /assign</h3><pre class="mermaid">flowchart TB
     PROC[&quot;Processor (scheduler.py)&quot;] -- &quot;POST /train&lt;br/&gt;once, after stage 1&quot; --&gt; TRAIN
     PROC -- &quot;POST /assign&lt;br/&gt;every 6 h of event time&quot; --&gt; ASSIGN
 
@@ -349,7 +349,7 @@ pre.mermaid{text-align:center;background:#fff}
     A6 --&gt; TP[(&quot;trip_profiles&quot;)]
     SC --&gt; NR[&quot;Node-RED reads them from MySQL&lt;br/&gt;(Station Profiles page)&quot;]
     KC -.-&gt; NR
-</pre></section><h2 id="node-red-dashboard">Node-RED (dashboard)</h2><section><h3>15 · Como funciona</h3><pre class="mermaid">flowchart LR
+</pre></section><h2 id="node-red-dashboard">Node-RED (dashboard)</h2><section><h3>15 · How it works</h3><pre class="mermaid">flowchart LR
     BROKER{{&quot;Broker&lt;br/&gt;internal/# only&quot;}}
     DB[(&quot;MySQL&lt;br/&gt;read-only user, TLS&quot;)]
 
@@ -369,11 +369,11 @@ pre.mermaid{text-align:center;background:#fff}
     DB -- &quot;every 60 s and on Apply&quot; --&gt; HIST
     DB -- &quot;every 10 and 30 s&quot; --&gt; HEALTH
     nr -- &quot;HTTPS NODERED_PORT/ui&quot; --&gt; USER[&quot;Operator&#x27;s browser&quot;]
-</pre></section><section><h3>16 · Dentro de cada página do dashboard (timer ou MQTT, SQL, MySQL, widgets)</h3><pre class="mermaid">flowchart LR
+</pre></section><section><h3>16 · Inside each dashboard page (timer or MQTT, SQL, MySQL, widgets)</h3><pre class="mermaid">flowchart LR
     TRIGGER[&quot;inject (timer)&lt;br/&gt;or mqtt in&quot;] --&gt; SQL[&quot;function:&lt;br/&gt;SQL in msg.topic,&lt;br/&gt;parameters in msg.payload&quot;]
     SQL --&gt; MYSQL[&quot;Stackhero-MySQL&lt;br/&gt;(TLS)&quot;]
     MYSQL --&gt; SHAPE[&quot;function:&lt;br/&gt;rows to chart / table data&quot;]
     SHAPE --&gt; UI[&quot;dashboard widgets&lt;br/&gt;(ui_chart, ui_template, worldmap, ...)&quot;]
     TRIGGER -. &quot;live values (no SQL)&quot; .-&gt; SHAPE
-</pre></section><section><h3>17 · Ecrã Historical (figura do relatório)</h3><img src="17-dashboard-historical.png"></section></main>
+</pre></section><section><h3>17 · Historical screen (figure of the report)</h3><img src="17-dashboard-historical.png"></section></main>
 <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script></body></html>

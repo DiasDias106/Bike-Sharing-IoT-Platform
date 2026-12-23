@@ -4,7 +4,7 @@ TLS certificates are **not committed**. Each person generates their own with `ba
 
 | File | Used by | SAN |
 |---|---|---|
-| `ca.crt` / `ca.key` | group CA (signs the others) | none |
+| `ca.crt` / `ca.key` | project CA (signs the others) | none |
 | `mosquitto.crt` / `.key` | MQTT broker | `mosquitto`, `localhost`, `127.0.0.1` |
 | `db.crt` / `.key` | MySQL | `db` |
 | `ml.crt` / `.key` | ML service (HTTPS) | `ml` |

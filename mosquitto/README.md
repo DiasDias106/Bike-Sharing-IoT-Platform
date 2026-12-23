@@ -17,7 +17,7 @@ flowchart LR
 
     subgraph broker["2. Every connection and message"]
         direction TB
-        TLS["TLS 1.2 on MQTT_PORT<br/>certificate signed by the group CA"] --> AUTH{"user and password?<br/>(no anonymous access)"}
+        TLS["TLS 1.2 on MQTT_PORT<br/>certificate signed by the project CA"] --> AUTH{"user and password?<br/>(no anonymous access)"}
         AUTH -- "wrong" --> REFUSED["connection refused"]
         AUTH -- "ok" --> ACL{"ACL: may this user<br/>publish / read this topic?"}
         ACL -- "no" --> DROPPED["message not delivered"]

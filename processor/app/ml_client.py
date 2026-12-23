@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 def _post(cfg: Config, path: str, timeout_s: float) -> dict | None:
     """Returns the ML response, or None on failure (must not stop the Processor)."""
     try:
-        # verify=: the ML certificate must be signed by the group CA
+        # verify=: the ML certificate must be signed by the project CA
         resp = requests.post(f"{cfg.ml_url}{path}", verify=cfg.ca_cert, timeout=timeout_s)
         resp.raise_for_status()
         return resp.json()

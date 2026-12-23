@@ -6,7 +6,7 @@
 
     Bootstrap / T1 Listener --RawMessage--> raw queue --> T2 Workers --CleanRecord--> clean queue --> T3 Writer
 
-Changing these types affects several parts: agree with the group first.
+Changing these types affects several parts: agree on the change first.
 """
 from __future__ import annotations
 

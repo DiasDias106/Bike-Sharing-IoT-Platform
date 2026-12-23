@@ -1,6 +1,6 @@
 # Architecture Decisions
 
-Bike-Sharing Infrastructure Management, IdC 2026/27, group 15.
+Bike-Sharing Infrastructure Management: IoT platform.
 
 This document records the main architecture decisions of the platform, why each was taken, which
 alternatives were considered and what it costs. It is the source for the architecture, communication
@@ -16,7 +16,7 @@ Related documents: [design-plan.md](design-plan.md) (original design),
 |---|---|---|
 | 1 | Deployment | Docker Compose, five services on one private network |
 | 2 | Message broker | Eclipse Mosquitto 2.0, MQTT over TLS on port 8883 |
-| 3 | Transport security | TLS on every connection, certificates signed by a group CA |
+| 3 | Transport security | TLS on every connection, certificates signed by a project CA |
 | 4 | Authentication and authorisation | One user per client, no anonymous access, least-privilege ACL and DB grants |
 | 5 | Topic design | `idc/fc15/{status/<id>, trips/started, trips/ended}` in, `idc/fc15/internal/...` out |
 | 6 | Delivery guarantee | QoS 1 with persistent sessions, idempotent storage |
@@ -49,7 +49,7 @@ it represents devices outside the cloud.
 **Alternatives.** Running the services directly on the host (harder to reproduce, conflicts with
 local installations); one container with everything (no isolation, against the microservices model).
 
-**Consequences.** Any group member starts the whole platform with one command. The attack surface on
+**Consequences.** Anyone starts the whole platform with one command. The attack surface on
 the host is two TLS ports. Data lives in named volumes (`db_data`, `mosquitto_data`, `ml_models`) and survives
 restarts; the schema only runs on an empty volume, so a schema change needs
 `bash scripts/setup.sh --reset`.
@@ -70,14 +70,14 @@ in `.env`.
 **Evidence.** A plain-text MQTT CONNECT on the broker port receives no CONNACK (the TLS handshake
 fails).
 
-## 3. Transport security: TLS everywhere with a group CA
+## 3. Transport security: TLS everywhere with a project CA
 
 **Context.** Confidentiality, integrity and authenticity are required for all communication.
 
-**Decision.** `scripts/gen-certs.sh` (OpenSSL) creates a group certificate authority and one server
+**Decision.** `scripts/gen-certs.sh` (OpenSSL) creates a project certificate authority and one server
 certificate per service, each with the service's DNS names in the Subject Alternative Name
 (`mosquitto`, `db`, `ml`, `nodered`, plus `localhost` for the two published services). Every client
-verifies the server certificate and host name against the group CA:
+verifies the server certificate and host name against the project CA:
 
 | Connection | Protocol |
 |---|---|
@@ -86,14 +86,14 @@ verifies the server certificate and host name against the group CA:
 | Processor → ML | HTTPS |
 | Operator browser → Node-RED | HTTPS |
 
-Node-RED trusts the group CA through `NODE_EXTRA_CA_CERTS`, which covers its MySQL and MQTT
+Node-RED trusts the project CA through `NODE_EXTRA_CA_CERTS`, which covers its MySQL and MQTT
 connections. Each container mounts only its own key. Private keys and the CA key are never committed.
 
 **Alternatives.** Self-signed certificates per service (each client would need to trust each one);
 a public CA such as Let's Encrypt (needs public DNS names, not possible on a laptop); TLS only on the
 external links (the specification asks for all communications).
 
-**Evidence.** A client without the group CA fails with `CERTIFICATE_VERIFY_FAILED` on MQTT and with
+**Evidence.** A client without the project CA fails with `CERTIFICATE_VERIFY_FAILED` on MQTT and with
 `HANDSHAKE_SSL_ERROR` on MySQL. MySQL connections negotiate TLS 1.3.
 
 ## 4. Authentication and authorisation: least privilege
@@ -282,7 +282,7 @@ dashboard queries.
 - **Timestamps** are stored as `DATETIME` in local time (UTC−04:00), as received. There is no
   daylight-saving change between 13 and 22 March 2024.
 
-**Alternatives.** PostgreSQL (equally suitable; MySQL was the course reference and is the
+**Alternatives.** PostgreSQL (equally suitable; MySQL is the
 specification's example); a time-series database (good for status series, poor for
 trips and joins); MongoDB (no joins or foreign keys for a clearly relational model).
 
@@ -329,7 +329,7 @@ when the operator applies new filters.
 
 **Consequences.** The live view updates within 2 s without polling the database for station state.
 Because the historical view always reads the database, data arriving in stage 2 appears in the
-stage 1 dashboard automatically, as the professor required. Its period, granularity and quality
+stage 1 dashboard automatically, as the specification required. Its period, granularity and quality
 filter are set by the operator.
 
 **Dashboard content, mapped to the specification.**
@@ -433,7 +433,7 @@ both editor and dashboard are served over HTTPS only.
 
 The default `node-red-node-mysql` node was replaced because it cannot use TLS, and MySQL refuses
 connections without it. The Stackhero node uses the `mysql2` driver with TLS, and the certificate is
-verified against the group CA (`NODE_EXTRA_CA_CERTS`). Node versions are pinned in the Dockerfile.
+verified against the project CA (`NODE_EXTRA_CA_CERTS`). Node versions are pinned in the Dockerfile.
 
 ## 17. Start-up order with health checks
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Creates the group CA and the server certificates (broker, MySQL, ML, Node-RED) in certs/.
+# Creates the project CA and the server certificates (broker, MySQL, ML, Node-RED) in certs/.
 # Usage: bash scripts/gen-certs.sh   (Git Bash on Windows, Linux or macOS)
 # An existing CA is reused. To start over, delete certs/*.key and certs/*.crt.
 # ==================================================================================================
 # SETUP AND TOOLS (run on the host, outside Docker)
-# gen-certs.sh: group CA and the TLS certificates of the broker, MySQL, ML and Node-RED.
+# gen-certs.sh: project CA and the TLS certificates of the broker, MySQL, ML and Node-RED.
 # ==================================================================================================
 set -euo pipefail
 export MSYS_NO_PATHCONV=1   # Git Bash: do not turn "/CN=..." into a Windows path
