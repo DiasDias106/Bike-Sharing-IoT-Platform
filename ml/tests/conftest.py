@@ -28,7 +28,7 @@ import pytest  # noqa: E402
 
 from app import data, station_profiles, trip_profiles  # noqa: E402
 
-DATASET = Path(__file__).resolve().parents[2] / "dataset-IdC-2627"
+DATASET = Path(__file__).resolve().parents[2] / "dataset"
 STAGE1_WINDOW = data.Window(datetime(2024, 3, 13), datetime(2024, 3, 20))
 
 

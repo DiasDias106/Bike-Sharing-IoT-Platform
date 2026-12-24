@@ -222,7 +222,7 @@ def test_detail_is_sanitised():
 def test_dataset_messages_are_never_rejected():
     """No message of the real dataset is rejected."""
     import os
-    base = os.path.join(os.path.dirname(__file__), "..", "..", "dataset-IdC-2627")
+    base = os.path.join(os.path.dirname(__file__), "..", "..", "dataset")
     stations = {s["station_id"]: StationInfo(s["name"], s["lat"], s["lon"], s["capacity"])
                 for s in json.load(open(os.path.join(base, "stations.json")))}
     kinds = {}

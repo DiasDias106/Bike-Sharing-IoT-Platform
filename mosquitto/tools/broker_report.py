@@ -257,7 +257,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="seconds after the start to restart the broker (default: halfway)")
     p.add_argument("--no-restart", action="store_true", help="do not restart the broker")
     p.add_argument("--label", default="restart", help="folder name under mosquitto/reports/")
-    p.add_argument("--file", type=Path, default=ROOT / "dataset-IdC-2627" / "stage2_online.jsonl")
+    p.add_argument("--file", type=Path, default=ROOT / "dataset" / "stage2_online.jsonl")
     args = p.parse_args(argv)
     if args.speed <= 0:
         p.error("--speed must be positive (the timing of the replay is what is measured)")

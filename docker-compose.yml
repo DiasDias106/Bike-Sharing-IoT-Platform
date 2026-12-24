@@ -142,7 +142,7 @@ services:
       CA_CERT: /certs/ca.crt
       DATASET_DIR: /dataset
     volumes:
-      - ./dataset-IdC-2627:/dataset:ro
+      - ./dataset:/dataset:ro
       - ./certs/ca.crt:/certs/ca.crt:ro
     depends_on:
       db:

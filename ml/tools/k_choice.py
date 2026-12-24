@@ -28,7 +28,7 @@ if _env_file.exists():
             os.environ.setdefault(_key.strip(), _value.strip())
 from app import data, station_profiles as sp, trip_profiles as tp  # noqa: E402
 
-DATASET = Path(__file__).resolve().parents[2] / "dataset-IdC-2627"
+DATASET = Path(__file__).resolve().parents[2] / "dataset"
 STAGE1 = data.Window(datetime(2024, 3, 13), datetime(2024, 3, 20))
 
 

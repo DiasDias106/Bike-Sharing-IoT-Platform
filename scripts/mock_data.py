@@ -52,7 +52,7 @@ def run_sql(sql: str) -> str:
 
 def load_stage1_sample(limit: int) -> int:
     """Inserts the first `limit` stage 1 trips into the trips table; returns how many."""
-    jsonl_path = ROOT / "dataset-IdC-2627" / "stage1_offline.jsonl"
+    jsonl_path = ROOT / "dataset" / "stage1_offline.jsonl"
     if not jsonl_path.exists():
         print(f"File not found: {jsonl_path}")
         return 0
@@ -202,7 +202,7 @@ def clean_trips() -> None:
 
 def main() -> int:
     """Runs the chosen command (stage1, live or clean)."""
-    parser = argparse.ArgumentParser(description="Mock data injector for the Citi Bike IdC project")
+    parser = argparse.ArgumentParser(description="Mock data injector for the Citi Bike project")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     s1_parser = sub.add_parser("stage1", help="Insert a sample of real stage 1 trips into MySQL")

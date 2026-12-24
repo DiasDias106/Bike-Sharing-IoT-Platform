@@ -102,7 +102,7 @@ and run inside the `ml` image (`MSYS_NO_PATHCONV=1` keeps Git Bash on Windows fr
 paths; it does nothing on Linux and macOS):
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tests:/srv/tests:ro" -v "$PWD/dataset-IdC-2627:/dataset-IdC-2627:ro" ml sh -c "pip install -q --root-user-action=ignore pytest && python -m pytest -q -p no:cacheprovider tests"
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tests:/srv/tests:ro" -v "$PWD/dataset:/dataset:ro" ml sh -c "pip install -q --root-user-action=ignore pytest && python -m pytest -q -p no:cacheprovider tests"
 ```
 
 Expected: `22 passed`.
@@ -181,7 +181,7 @@ processor/                  Processor (app/), unit tests (tests/), PLAN.md
 ml/                         ML service (app/), tests, tools, README.md
 nodered/data/               Node-RED settings and flows (the dashboard)
 client1/                    Client 1, the stage 2 publisher (runs on the host)
-dataset-IdC-2627/           stations and the two stages of the dataset
+dataset/           stations and the two stages of the dataset
 latex/                      the report (main.tex)
 ```
 

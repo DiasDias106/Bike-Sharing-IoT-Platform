@@ -12,7 +12,7 @@ The thresholds come from .env (or .env.example when there is no .env yet).
 
 Usage (standard library only, no services needed):
     python scripts/eda_offline.py                       # stage 1
-    python scripts/eda_offline.py --file dataset-IdC-2627/stage2_online.jsonl
+    python scripts/eda_offline.py --file dataset/stage2_online.jsonl
 """
 from __future__ import annotations
 
@@ -51,8 +51,8 @@ def quantiles(values: list[float], qs=(0.0, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0
 def main() -> int:
     """Reads the dataset, validates each message like the Processor and prints a Markdown report."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--file", type=Path, default=ROOT / "dataset-IdC-2627" / "stage1_offline.jsonl")
-    ap.add_argument("--stations", type=Path, default=ROOT / "dataset-IdC-2627" / "stations.json")
+    ap.add_argument("--file", type=Path, default=ROOT / "dataset" / "stage1_offline.jsonl")
+    ap.add_argument("--stations", type=Path, default=ROOT / "dataset" / "stations.json")
     args = ap.parse_args()
 
     stations = {s["station_id"]: StationInfo(s["name"], s["lat"], s["lon"], s["capacity"])

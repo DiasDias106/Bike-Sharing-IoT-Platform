@@ -167,7 +167,7 @@ On stage 1, with the settings of `.env.example`, every model overlaps: the best 
 To see the measures of every model on stage 1 without the database:
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tools:/srv/tools:ro" -v "$PWD/dataset-IdC-2627:/dataset-IdC-2627:ro" \
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tools:/srv/tools:ro" -v "$PWD/dataset:/dataset:ro" \
   ml python tools/k_choice.py
 ```
 
@@ -221,7 +221,7 @@ Run them in the `ml` image (no local Python needed; `MSYS_NO_PATHCONV=1` keeps G
 rewriting the `-v` paths):
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tests:/srv/tests:ro" -v "$PWD/dataset-IdC-2627:/dataset-IdC-2627:ro" \
+MSYS_NO_PATHCONV=1 docker compose run --rm --no-deps -v "$PWD/ml/tests:/srv/tests:ro" -v "$PWD/dataset:/dataset:ro" \
   ml sh -c "pip install -q --root-user-action=ignore pytest && python -m pytest -q -p no:cacheprovider tests"
 ```
 

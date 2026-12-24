@@ -219,7 +219,7 @@ def wait_for_acks(stats: Stats, timeout_s: float) -> bool:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Command-line options (defaults from .env)."""
     p = argparse.ArgumentParser(description="Replays the online dataset to the MQTT broker (TLS).")
-    p.add_argument("--file", type=Path, default=ROOT / "dataset-IdC-2627" / "stage2_online.jsonl")
+    p.add_argument("--file", type=Path, default=ROOT / "dataset" / "stage2_online.jsonl")
     p.add_argument("--speed", type=float, default=float(os.environ["REPLAY_SPEED"]),
                    help="speed factor (600 = 10 h of data per minute, the 3 days in about 7 min; 60 = 1 h per minute; 0 = no waiting)")
     p.add_argument("--host", default=os.environ["CLIENT1_MQTT_HOST"])

@@ -15,7 +15,7 @@ DAYS=825   # validity of the service certificates (the CA lasts 10 years)
 if [ ! -f ca.key ]; then
   openssl genrsa -out ca.key 4096
   # keyUsage is required by strict X.509 checks (Python 3.13+ default)
-  openssl req -x509 -new -key ca.key -sha256 -days 3650 -subj "/CN=IdC fc15 CA" \
+  openssl req -x509 -new -key ca.key -sha256 -days 3650 -subj "/CN=Bike-Sharing Project CA" \
     -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" -out ca.crt
   echo "CA created"
 fi
